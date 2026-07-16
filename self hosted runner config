@@ -1,0 +1,12 @@
+sudo yum update -y
+sudo yum install -y curl tar git jq --allowerasing
+sudo yum install -y libicu  
+sudo adduser github
+sudo passwd github   # set a password (optional, for su/ssh login)
+sudo usermod -aG wheel github
+su - github
+mkdir actions-runner && cd actions-runner
+curl -o actions-runner-linux-x64-2.335.1.tar.gz -L https://github.com/actions/runner/releases/download/v2.335.1/actions-runner-linux-x64-2.335.1.tar.gz
+tar xzf ./actions-runner-linux-x64-2.335.1.tar.gz
+./config.sh --url https://github.com/shareef-ink/github_actions_selfhosted --token BDMSLKJRDKMNATCQU2PAXG3KLCGFY
+./run.sh
